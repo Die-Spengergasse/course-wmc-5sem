@@ -1,0 +1,62 @@
+extends: default
+font:
+  catalog:
+    merge: true
+    # Sans serif font for the headings, bundled with asciidoctor-pdf (same family as Noto Serif).
+    Noto Sans:
+      normal: GEM_FONTS_DIR/notosans-regular-subset.ttf
+      bold: GEM_FONTS_DIR/notosans-bold-subset.ttf
+      italic: GEM_FONTS_DIR/notosans-italic-subset.ttf
+      bold_italic: GEM_FONTS_DIR/notosans-bold_italic-subset.ttf
+# No hyphenation (identifiers and code must not be split), therefore ragged right instead of justified text.
+base:
+  text_align: left
+page:
+  margin: [22mm, 20mm, 20mm, 20mm]
+heading:
+  font_family: Noto Sans
+  font_style: bold
+  font_color: 1F3864
+  h1_font_size: 20
+  # h2 marks the start of each part; the rule below makes it stand out on a black and white printout.
+  h2_font_size: 16
+  h2_border_width: [0, 0, 0.75, 0]
+  h2_border_color: 1F3864
+  h2_padding: [0, 0, 3, 0]
+  h3_font_size: 13.5
+  h4_font_size: 11.5
+code:
+  font_size: ceil($base_font_size * 0.8)
+  line_height: 1.15
+list:
+  item_spacing: $vertical_rhythm / 6
+table:
+  cell_padding: 1.5
+header:
+  height: 14mm
+  font_size: 9
+  font_color: 5F5F5F
+  border_width: 0.5
+  border_color: 9D9D9C
+  vertical_align: middle
+  recto:
+    left:
+      content: 'HTL Spengergasse · Webprogrammierung und Mobile Computing'
+    right:
+      content: '{klasse} · {datum}'
+  verso:
+    left:
+      content: 'HTL Spengergasse · Webprogrammierung und Mobile Computing'
+    right:
+      content: '{klasse} · {datum}'
+footer:
+  recto:
+    left:
+      content: '{doctitle}'
+    right:
+      content: '{page-number} von {page-count}'
+  verso:
+    left:
+      content: '{doctitle}'
+    right:
+      content: '{page-number} von {page-count}'

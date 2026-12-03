@@ -1,0 +1,19 @@
+{
+  "farm": "Christmas Tree Farm Jauerling",
+  "village": "Maria Laach am Jauerling",
+  "season": 2026,
+  "trees": [
+    { "id": 1, "species": "Nordmann fir", "heightCm": 160, "price": 39.9, "organic": true, "sold": false },
+    { "id": 2, "species": "Nordmann fir", "heightCm": 190, "price": 54.9, "organic": false, "sold": false },
+    { "id": 3, "species": "Nordmann fir", "heightCm": 220, "price": 69.0, "organic": true, "sold": true },
+    { "id": 4, "species": "Nordmann fir", "heightCm": 250, "price": 89.0, "organic": false, "sold": false, "note": "Very dense, for large rooms" },
+    { "id": 5, "species": "Blue spruce", "heightCm": 140, "price": 29.9, "organic": false, "sold": false },
+    { "id": 6, "species": "Blue spruce", "heightCm": 175, "price": 42.5, "organic": true, "sold": false },
+    { "id": 7, "species": "Blue spruce", "heightCm": 200, "price": 49.9, "organic": false, "sold": true },
+    { "id": 8, "species": "Blue spruce", "heightCm": 120, "price": 19.9, "organic": true, "sold": false, "note": "Small gap on one side" },
+    { "id": 9, "species": "Norway spruce", "heightCm": 150, "price": 24.9, "organic": true, "sold": false },
+    { "id": 10, "species": "Norway spruce", "heightCm": 180, "price": 29.9, "organic": false, "sold": false },
+    { "id": 11, "species": "Norway spruce", "heightCm": 210, "price": 34.9, "organic": true, "sold": false, "note": "Double top" },
+    { "id": 12, "species": "Norway spruce", "heightCm": 100, "price": 14.9, "organic": false, "sold": true }
+  ]
+}

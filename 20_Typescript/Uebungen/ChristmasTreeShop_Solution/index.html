@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christmas Tree Shop</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="farmName">Christmas Tree Shop</h1>
+        <p id="farmInfo"></p>
+      </header>
+
+      <section>
+        <h2>Trees</h2>
+        <form id="filterForm">
+          <label>
+            Species
+            <select id="speciesFilter">
+              <option value="all">All species</option>
+              <option value="Nordmann fir">Nordmann fir</option>
+              <option value="Blue spruce">Blue spruce</option>
+              <option value="Norway spruce">Norway spruce</option>
+            </select>
+          </label>
+        </form>
+        <ul id="treeList"></ul>
+      </section>
+
+      <section>
+        <h2>My reservation</h2>
+        <p id="emptyReservation">No tree reserved yet. Click "Reserve" next to a tree.</p>
+        <ul id="reservationList"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
