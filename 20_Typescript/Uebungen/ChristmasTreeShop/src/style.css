@@ -1,0 +1,81 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+main {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+}
+
+#treeList,
+#reservationList {
+  list-style: none;
+  padding: 0;
+}
+
+/* One row per tree: species, height, price, note, button. */
+.tree {
+  display: grid;
+  grid-template-columns: 13rem 4rem 5rem 1fr 7rem;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #9d9d9c;
+}
+
+.height,
+.price {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Organic trees get a green badge after the species. */
+.tree.organic .species::after {
+  content: "organic";
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  border: 1px solid #2e7d32;
+  border-radius: 1rem;
+  padding: 0 0.4rem;
+}
+
+.note {
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* The button stays in the last column, also when a tree has no note. */
+.tree button {
+  grid-column: 5;
+}
+
+#reservationList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0.4rem 0;
+  padding: 0.2rem 0.5rem;
+  border-left: 4px solid #2e7d32;
+}

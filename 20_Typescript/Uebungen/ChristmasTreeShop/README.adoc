@@ -1,0 +1,479 @@
+= Test: TypeScript, DOM und Module
+:doctype: article
+:source-highlighter: rouge
+:icons: font
+:lang: de
+:figure-caption!:
+:table-caption!:
+:appendix-caption: Anhang
+:klasse: 3DHIF
+:datum: FR, 4. Dezember 2026
+ifndef::env-github[:icons: font]
+ifdef::env-github[]
+:caution-caption: :fire:
+:important-caption: :exclamation:
+:note-caption: :paperclip:
+:tip-caption: :bulb:
+:warning-caption: :warning:
+endif::[]
+
+____
+[.lead]
+Gegenstand: Webprogrammierung und Mobile Computing +
+Klasse: {klasse} +
+Datum: {datum} +
+Arbeitszeit: 2 UE (100 Minuten)
+____
+
+== Allgemeine Hinweise
+
+Du hast 100 Minuten Zeit.
+Die Teile bauen aufeinander auf.
+Löse sie daher am besten in der angegebenen Reihenfolge.
+Am Ende der Angabe findest du ein *Cheatsheet* mit allen Funktionen, die du brauchst.
+Es gibt keinen Internetzugang, und KI-Werkzeuge sind nicht erlaubt.
+
+=== Vor dem Start
+
+[WARNING%unbreakable]
+====
+Trage in der *ersten Zeile* der Datei _src/main.ts_ deinen Vornamen und Nachnamen ein.
+*Ohne diese Angabe können wir deine Arbeit nicht zuordnen und nicht bewerten!*
+====
+
+Das Projekt ist fertig eingerichtet.
+Die Pakete im Ordner _node_modules_ sind schon installiert.
+Führe daher *kein* `npm install` aus.
+Öffne den Ordner _ChristmasTreeShop_ in VS Code und starte im Terminal den Dev-Server:
+
+[source,text]
+----
+npm run dev
+----
+
+Öffne danach die Adresse, die Vite anzeigt (meist http://localhost:5173).
+Speicherst du eine Datei, lädt die Seite automatisch neu.
+Fehler siehst du in den Entwicklertools (_F12_, Reiter _Console_).
+
+=== Mindestanforderung
+
+[IMPORTANT%unbreakable]
+====
+Prüfe dein Programm vor der Abgabe mit diesem Befehl in einem zweiten Terminal:
+
+[source,text]
+----
+npm run check
+----
+
+Er startet `tsc --noEmit` und darf *keinen Fehler* melden.
+Ein Programm, das nicht kompiliert oder im Browser eine leere Seite zeigt, wird mit *Nicht genügend* beurteilt.
+Kommentiere Code, der nicht kompiliert, vor der Abgabe lieber aus.
+====
+
+=== Regeln
+
+. Ändere die Dateien _index.html_, _src/style.css_, _src/data/treeFarm.json_, _src/dom.ts_ und _src/format.ts_ *nicht*.
+. Kein `any`, keine Typumwandlung mit `as`, keine Non-null-Assertion `!` und kein `// @ts-ignore`.
+. Gib Daten nur mit `textContent` aus, nie mit `innerHTML`.
+. Ungenutzte Variablen sind erlaubt.
+  Der Compiler meldet sie in diesem Projekt nicht als Fehler.
+
+== Die Aufgabe: Christbäume reservieren
+
+Ein Christbaumhof am Jauerling (Niederösterreich) verkauft jedes Jahr im Dezember Christbäume.
+Bisher reservieren die Kundinnen und Kunden ihren Baum per Telefon.
+Nun soll eine Webseite die freien Bäume zeigen.
+Dort wählt man einen oder mehrere Bäume aus und reserviert sie.
+Der Hof und alle Daten sind erfunden.
+
+Am Ende soll die App so aussehen (zwei Bäume sind reserviert):
+
+image::assets/app.png[Die fertige App,width=75%]
+
+=== Die Dateien im Projekt
+
+[%header,cols="2,4"]
+|===
+| Datei | Inhalt
+| _index.html_ | Fertiges HTML mit allen Elementen und ihren IDs. Nicht ändern.
+| _src/style.css_ | Fertiges CSS. Nicht ändern.
+| _src/data/treeFarm.json_ | Die Daten des Christbaumhofs. Nicht ändern.
+| _src/dom.ts_ | Die Funktion `getElement()` zum Finden von Elementen (siehe Cheatsheet).
+| _src/format.ts_ | Die Funktion `formatPrice()`: `formatPrice(39.9)` liefert `"€ 39.90"`.
+| _src/types.ts_ | Leere Interfaces. Du ergänzt sie in Teil 1.
+| _src/treeFilter.ts_ | Gibt es noch nicht. Du legst das Modul in Teil 2 an.
+| _src/main.ts_ | Dein Hauptprogramm. Einige Elemente holt es schon mit `getElement()`.
+|===
+
+=== Die Daten
+
+Die Datei _src/data/treeFarm.json_ beginnt so:
+
+[source%unbreakable,json]
+----
+{
+  "farm": "Christmas Tree Farm Jauerling",
+  "village": "Maria Laach am Jauerling",
+  "season": 2026,
+  "trees": [
+    { "id": 1, "species": "Nordmann fir", "heightCm": 160, "price": 39.9,
+      "organic": true, "sold": false },
+    ...
+    { "id": 4, "species": "Nordmann fir", "heightCm": 250, "price": 89.0,
+      "organic": false, "sold": false, "note": "Very dense, for large rooms" },
+    ...
+  ]
+}
+----
+
+* _species_ ist die Baumart, _heightCm_ die Höhe in Zentimetern und _price_ der Preis in Euro.
+* _organic_ ist `true` für einen Baum aus biologischem Anbau.
+* _sold_ ist `true`, wenn der Baum schon verkauft ist.
+* Nur manche Bäume haben eine Notiz (_note_).
+  Bei den anderen Bäumen *fehlt* diese Property.
+
+== Teil 1: Interfaces
+
+Ergänze in der Datei _src/types.ts_ die zwei Interfaces:
+
+* `Tree` beschreibt *einen* Baum aus dem Array _trees_.
+* `TreeFarm` beschreibt das *ganze* JSON-Objekt.
+
+Wähle für jede Property den passenden Typ (`string`, `number`, `boolean` oder ein Array).
+Achte auf die Property _note_, die nicht jeder Baum hat.
+
+In _src/main.ts_ steht schon diese Zeile:
+
+[source,typescript]
+----
+const farm: TreeFarm = farmData;
+----
+
+Passen deine Interfaces nicht zu den Daten, meldet `npm run check` hier einen Fehler.
+
+== Teil 2: Das Modul treeFilter.ts
+
+Lege die Datei _src/treeFilter.ts_ an.
+Sie exportiert eine Funktion mit genau dieser Signatur:
+
+[source%unbreakable,typescript]
+----
+export function filterTrees(trees: Tree[], species: string): Tree[]
+----
+
+Importiere den Typ `Tree` aus _types.ts_.
+Durchlaufe das Array mit einer *for...of-Schleife*.
+Die Array-Methode `filter()` ist hier nicht erlaubt.
+
+`filterTrees()` liefert ein *neues* Array mit allen Bäumen, für die *beide* Bedingungen gelten:
+
+* Der Baum ist nicht verkauft (_sold_ ist `false`).
+* Ist _species_ gleich `"all"`, passt jede Baumart.
+  Sonst muss _species_ des Baums genau gleich sein.
+
+Importiere die Funktion in _src/main.ts_ und verwende sie in Teil 3.
+
+[NOTE%unbreakable]
+====
+Beispiele mit den Daten aus der JSON-Datei:
+
+* `filterTrees(farm.trees, "all")` liefert 9 Bäume (3 Bäume sind verkauft).
+* `filterTrees(farm.trees, "Blue spruce")` liefert 3 Bäume.
+====
+
+== Teil 3: Den Hof und die Bäume anzeigen
+
+=== Kopfbereich
+
+Die Elemente `#farmName` und `#farmInfo` holst du selbst, z. B. mit `getElement()`.
+Zeige den Namen des Hofs (_farm_) im Element `#farmName`.
+Das Element `#farmInfo` zeigt den Ort und die Saison in diesem Format:
+
+[source,text]
+----
+Maria Laach am Jauerling, season 2026
+----
+
+=== Die Liste der Bäume
+
+Programmiere die Funktion `renderTrees()` in _src/main.ts_.
+Sie baut die Liste `#treeList` neu auf:
+
+. Lies den Wert der Auswahlliste `speciesFilter` aus (Property `value`) und rufe damit `filterTrees()` auf.
+. Entferne alle alten Einträge aus `#treeList`.
+  Sonst stehen die Bäume nach jedem Aufruf doppelt in der Liste.
+. Erzeuge für jeden Baum des Ergebnisses einen Eintrag und hänge ihn in `#treeList` ein.
+
+Ein Eintrag sieht so aus:
+
+[source%unbreakable,html]
+----
+<li class="tree organic">
+  <span class="species">Blue spruce</span>
+  <span class="height">120 cm</span>
+  <span class="price">€ 19.90</span>
+  <span class="note">Small gap on one side</span>
+  <button type="button">Reserve</button>
+</li>
+----
+
+* Die CSS-Klasse `organic` hat das `<li>` nur bei Bäumen mit _organic_ gleich `true`.
+  Das CSS zeigt dann das grüne Label _organic_ an.
+* Den Preis formatierst du mit `formatPrice()` aus _format.ts_.
+* Das `<span class="note">` gibt es nur bei Bäumen, die eine Notiz haben.
+* Den Button und seinen Event Listener programmierst du in Teil 5.
+
+== Teil 4: Filtern
+
+Die Auswahlliste `#speciesFilter` (Variable `speciesFilter` in _main.ts_) filtert die Liste nach der Baumart.
+Ihr Wert (`value`) ist `"all"` oder eine Baumart, z. B. `"Blue spruce"`.
+
+Registriere einen Event Listener, damit `renderTrees()` bei *jeder* Änderung der Auswahl sofort läuft.
+
+== Teil 5: Bäume reservieren
+
+Das Array `reservation` in _src/main.ts_ enthält die reservierten Bäume.
+Es ist am Anfang leer.
+
+=== Der Button Reserve
+
+* Registriere für den Button jedes Baums einen `click`-Listener.
+  Ein Klick fügt den Baum in das Array `reservation` ein.
+  Danach baust du beide Listen neu auf (`renderTrees()` und `renderReservation()`).
+* Ist ein Baum schon reserviert, zeigt sein Button den Text `Reserved` und ist deaktiviert (`disabled`).
+  Das gilt auch, nachdem man die Baumart im Filter geändert hat.
+
+=== Die Liste My reservation
+
+Programmiere die Funktion `renderReservation()`.
+Sie baut die Liste `#reservationList` aus dem Array `reservation` neu auf.
+Ein Eintrag sieht so aus:
+
+[source%unbreakable,html]
+----
+<li>
+  <span>Blue spruce, 120 cm - € 19.90</span>
+  <button type="button">Remove</button>
+</li>
+----
+
+* Ein Klick auf _Remove_ entfernt den Baum aus dem Array `reservation` und den Eintrag aus der Liste.
+  Danach kann man den Baum in `#treeList` wieder reservieren.
+* Der Absatz `#emptyReservation` ist nur sichtbar, wenn noch kein Baum reserviert ist.
+  Verwende dafür das Property `hidden`.
+
+Die Elemente `#reservationList` und `#emptyReservation` holst du selbst.
+
+<<<
+== Bewertungsraster
+
+Jedes Kriterium hat 2 oder 3 Stufen:
+
+* *1 Punkt*: ja = 1 Punkt, nein = 0 Punkte.
+* *2 Punkte*: vollständig richtig = 2 Punkte, teilweise richtig = 1 Punkt, nicht richtig oder nicht vorhanden = 0 Punkte.
+
+[IMPORTANT%unbreakable]
+====
+Kompiliert das Programm nicht (`npm run check` bzw. `tsc --noEmit` meldet Fehler) oder zeigt es eine leere Seite, wird die Arbeit mit *Nicht genügend* beurteilt.
+====
+
+[%header,cols="1,10,2,2",options="unbreakable"]
+|===
+| Nr. | Kriterium | Max. | Erreicht
+
+4+h| Teil 1: Interfaces
+| 1.1 | `Tree` hat _id_, _species_, _heightCm_, _price_, _organic_ und _sold_ mit den richtigen Typen. | 2 |
+| 1.2 | _note_ ist eine optionale Property vom Typ `string` (`note?: string`). | 1 |
+| 1.3 | `TreeFarm` hat _farm_, _village_ und _season_ mit den richtigen Typen. | 1 |
+| 1.4 | `TreeFarm.trees` hat den Typ `Tree[]`. | 1 |
+
+4+h| Teil 2: Das Modul treeFilter.ts
+| 2.1 | _treeFilter.ts_ exportiert `filterTrees()` mit den vorgegebenen Parametern und dem Rückgabetyp. | 1 |
+| 2.2 | _main.ts_ importiert `filterTrees()` mit `import` aus _./treeFilter.ts_ und verwendet die Funktion. | 1 |
+| 2.3 | `filterTrees()` durchläuft das Array mit `for...of` und baut ein neues Array auf. | 1 |
+| 2.4 | Verkaufte Bäume sind nie im Ergebnis. | 1 |
+| 2.5 | Der Filter nach der Baumart funktioniert, `"all"` liefert alle Baumarten. | 2 |
+
+4+h| Teil 3: Den Hof und die Bäume anzeigen
+| 3.1 | Die Elemente werden mit `getElement()` oder mit `getElementById()`/`querySelector()` und `instanceof` geholt. | 1 |
+| 3.2 | `#farmName` und `#farmInfo` zeigen die Daten aus der JSON-Datei im verlangten Format. | 1 |
+| 3.3 | Für jeden Baum gibt es ein `<li class="tree">` mit den Spans _species_, _height_ und _price_ im verlangten Format. | 2 |
+| 3.4 | Der Preis wird mit `formatPrice()` aus _format.ts_ formatiert. | 1 |
+| 3.5 | Nur Bio-Bäume haben die CSS-Klasse `organic`. | 1 |
+| 3.6 | Das `<span class="note">` gibt es nur bei Bäumen mit Notiz. | 1 |
+| 3.7 | `renderTrees()` entfernt die alten Einträge, es gibt keine doppelten Bäume. | 1 |
+
+4+h| Teil 4: Filtern
+| 4.1 | Die Liste ändert sich sofort bei jeder Änderung der Auswahlliste. | 2 |
+
+4+h| Teil 5: Bäume reservieren
+| 5.1 | Jeder Button _Reserve_ hat einen `click`-Listener. | 1 |
+| 5.2 | Ein Klick fügt den Baum in das Array `reservation` ein und aktualisiert beide Listen. | 2 |
+| 5.3 | Reservierte Bäume haben einen deaktivierten Button mit dem Text `Reserved`, auch nach dem Filtern. | 2 |
+| 5.4 | Die Einträge in `#reservationList` haben das verlangte Format. | 1 |
+| 5.5 | _Remove_ entfernt den Baum aus Array und Liste, danach ist er wieder reservierbar. | 2 |
+| 5.6 | `#emptyReservation` ist nur bei leerer Reservierung sichtbar (Property `hidden`). | 1 |
+
+4+h| Allgemein
+| 6.1 | Die App startet mit `npm run dev`, die Console (_F12_) zeigt keine Fehler. | 1 |
+| 6.2 | Kein `any`, kein `as`, kein `!` und kein `// @ts-ignore`. | 1 |
+| 6.3 | Daten werden nur mit `textContent` ausgegeben, nicht mit `innerHTML`. | 1 |
+
+2+h| Summe | 33 |
+|===
+
+[%header,cols="3,2",width=50%]
+|===
+| Beurteilung | Punkte
+| Sehr gut | 29 – 33
+| Gut | 25 – 28
+| Befriedigend | 21 – 24
+| Genügend | 17 – 20
+| Nicht genügend | 0 – 16
+|===
+
+<<<
+[appendix]
+== Cheatsheet
+
+Die Beispiele verwenden absichtlich andere Daten (Songs, Playlists) als die Aufgabe.
+
+=== Interfaces
+
+[source%unbreakable,typescript]
+----
+export interface Song {
+    title: string;
+    seconds: number;
+    explicit: boolean;
+    remix?: string;          // optional: the property can be missing
+}
+
+export interface Playlist {
+    name: string;
+    songs: Song[];           // an array of Song objects
+}
+
+// Check if an optional property exists.
+if (song.remix !== undefined) { console.log(song.remix); }
+----
+
+=== Module mit import und export
+
+[source%unbreakable,typescript]
+----
+// File src/songTools.ts: export makes the function visible to other modules.
+import type { Song } from "./types.ts";   // import type: only a type
+export function totalSeconds(songs: Song[]): number { ... }
+
+// File src/main.ts: named import with the file name (and .ts).
+import { totalSeconds } from "./songTools.ts";
+----
+
+=== Schleifen und Arrays
+
+[source%unbreakable,typescript]
+----
+const result: Song[] = [];             // a new, empty array
+for (const song of playlist.songs) {   // for...of: every element of the array
+    if (song.explicit) {
+        continue;                      // skip this element, go on with the next one
+    }
+    result.push(song);                 // append at the end
+}
+
+result.length                          // number of elements
+result.includes(song)                  // true if song is in the array
+const index = result.indexOf(song);    // position of song, -1 if not found
+result.splice(index, 1);               // remove 1 element at the position index
+----
+
+=== Zahlen und Strings
+
+[source,typescript]
+----
+`${song.title} (${song.seconds} s)`    // template string with backticks
+String(42)                             // "42"
+x === y, x !== y                       // compare values
+a && b, a || b, !a                     // and, or, not
+----
+
+=== Elemente finden
+
+[source%unbreakable,typescript]
+----
+// Helper from src/dom.ts: finds the element and checks its type.
+// The result has the given type, e.g. HTMLParagraphElement.
+const info = getElement("#info", HTMLParagraphElement);
+
+// Without helper: the result can be null and has a general type.
+const el = document.getElementById("info");      // HTMLElement | null
+const el2 = document.querySelector("#info");     // Element | null
+if (el2 instanceof HTMLParagraphElement) { ... } // now el2 is an HTMLParagraphElement
+----
+
+[%header,cols="1,2"]
+|===
+| Tag | Klasse in TypeScript
+| `<h1>` | `HTMLHeadingElement`
+| `<p>` | `HTMLParagraphElement`
+| `<span>` | `HTMLSpanElement`
+| `<ul>` | `HTMLUListElement`
+| `<li>` | `HTMLLIElement`
+| `<button>` | `HTMLButtonElement`
+| `<form>` | `HTMLFormElement`
+| `<input>` | `HTMLInputElement`
+| `<select>` | `HTMLSelectElement`
+|===
+
+=== Elemente erzeugen, ändern und entfernen
+
+[source%unbreakable,typescript]
+----
+const item = document.createElement("li");   // new element, not visible yet
+item.textContent = "Some text";             // set the text
+item.classList.add("song");                 // add a CSS class
+item.classList.toggle("explicit", flag);    // add the class if flag is true, else remove it
+list.append(item);                          // append as last child: now it is visible
+list.append(a, b, c);                       // append several elements
+list.replaceChildren();                     // remove all children
+item.remove();                              // remove the element from the page
+
+const button = document.createElement("button");
+button.type = "button";
+button.disabled = true;                     // the button cannot be clicked
+paragraph.hidden = true;                    // the element is not visible
+----
+
+=== Formularfelder lesen
+
+[source%unbreakable,typescript]
+----
+select.value          // string: the value of the selected <option>
+input.value           // string: the text in the field
+checkbox.checked      // boolean: true if the checkbox is checked
+----
+
+=== Events
+
+[source%unbreakable,typescript]
+----
+// The function runs on every click.
+button.addEventListener("click", () => {
+    console.log("clicked");
+});
+
+// "change" runs when the user selects another option in a <select>.
+select.addEventListener("change", renderSongs);   // pass the function, do not call it!
+----
+
+=== Befehle im Terminal
+
+[%header,cols="1,2"]
+|===
+| Befehl | Wirkung
+| `npm run dev` | Startet den Dev-Server von Vite. Beenden mit _Strg+C_.
+| `npm run check` | Startet `tsc --noEmit`: prüft alle Typen, ohne Dateien zu erzeugen.
+| `console.log(x)` | Gibt `x` in der Console der Entwicklertools aus (_F12_).
+|===
