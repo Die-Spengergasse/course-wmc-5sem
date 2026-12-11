@@ -475,3 +475,13 @@ npm run build
 
 kann die App nun erstellt und in dieses Verzeichnis geschrieben werden.
 Es kann nun auf einem Webserver gehostet werden.
+
+## Übung
+
+In [First_App20261125.zip](./First_App20261125.zip) werden alle TodoItems beim Laden der Component geladen und am Client gefiltert.
+
+Stelle dies um: Erst beim Auswählen der Kategorie werden die Daten vom Server gelesen und angezeigt.
+Du kannst folgende Form des API Requests verwenden: *https://localhost:5443/api/TodoItems?category=<category_name>*. Beispiel: *https://localhost:5443/api/TodoItems?category=Home*.
+
+Deswegen entfällt logischerweise der Eintrag *Alle Kategorien*.
+Zu Beginn der App ist der Wert der Select Liste *Wähle eine Kategorie*.
